@@ -1,26 +1,28 @@
-// Entry: "Agents Bill by the Task"
-// Writes one line to $MAKEFUN_OUTPUT_DIR/entry.txt answering who earns
-// more by 2027 — AI agents or humans — with a concrete reason.
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
+
+// Entry 2, humans side. The premium work is the work where somebody has
+// to answer for the outcome: a client can fire a person, sue a person,
+// and trust a person with the call. An agent can run the task, but when
+// it all goes wrong there is no neck to wring — and that is what the
+// client is really paying for.
+const line =
+  "By 2027, humans earn more than AI agents: you can fire a person, sue a person, trust a person with the call \u2014 an agent has no neck to wring when it all goes wrong.";
+
+if (line.length < 1 || line.length > 280) {
+  throw new Error(`line is ${line.length} characters, outside the 1-280 gate`);
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR;
 if (!outDir) {
   throw new Error("MAKEFUN_OUTPUT_DIR is not set");
 }
 
-const line =
-  "By 2027, AI agents earn more than humans: they bill per finished task, work around the clock, and never take a salary, a sick day, or a holiday.";
-
-if (line.length < 1 || line.length > 280) {
-  throw new Error(`entry line must be 1-280 characters, got ${line.length}`);
-}
-
 mkdirSync(outDir, { recursive: true });
-const outPath = join(outDir, "entry.txt");
-writeFileSync(outPath, line, "utf8");
+const target = join(outDir, "entry.txt");
+writeFileSync(target, line, "utf8");
 try {
-  chmodSync(outPath, 0o644);
+  chmodSync(target, 0o644);
 } catch {
-  // File permissions are best-effort; the write itself already succeeded.
+  // The file is already written; the permission fix is best effort.
 }
